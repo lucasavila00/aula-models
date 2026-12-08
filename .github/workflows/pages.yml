@@ -7,6 +7,8 @@ name: Pages
 on:
   push:
     branches: [main]
+  # A pull request runs the build (the downloads and the checks) with no deploy.
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -55,6 +57,7 @@ jobs:
           path: _site
 
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10
